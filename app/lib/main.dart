@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 
+import 'services/kamchilik.dart';
 import 'package:flutter/material.dart';
 import 'content.dart';
 import 'mavzu.dart';
@@ -55,6 +56,11 @@ Future<void> main() async {
   // (telefon brauzerlari kutishdan keyingi ovozni bloklaydi).
   await VocabAudio.instance.load(); // tayyor ovozlar ro'yxati
   unawaited(Tts.instance.init());
+  unawaited(
+    Kamchilik.instance.yukla().then(
+      (_) => Kamchilik.instance.tozala(VocabAudio.instance.has),
+    ),
+  );
   // Yangi darslar saytga qo'shilgan bo'lsa, orqa fonda yuklab qo'yamiz.
   // Ilovani kutdirmaydi; yangisi keyingi ochilishda ko'rinadi.
   unawaited(ContentUpdater.instance.checkForUpdate());

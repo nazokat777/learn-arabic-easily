@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'qiyin_barcha.dart';
 
+import '../services/kamchilik.dart';
 import 'package:flutter/foundation.dart'
     show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart' hide Text;
@@ -195,6 +196,7 @@ class HomeScreen extends StatelessWidget {
                       delay: Duration(milliseconds: 122),
                       child: _BugungiSoz(),
                     ),
+                    const KamchilikKarta(),
                     if (progress.qiyinKalitlar.isNotEmpty) ...[
                       const SizedBox(height: 12),
                       Reveal(

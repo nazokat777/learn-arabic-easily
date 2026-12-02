@@ -18,6 +18,7 @@ import 'gap_tuzish_ekrani.dart';
 import 'lesson/gap_tuzish.dart';
 import 'lesson/harflab_yozish.dart';
 import 'yozma_imtihon.dart';
+import 'toliq_imtihon.dart';
 import '../harflab.dart';
 
 /// IMTIHON — shu darsgacha o'tilgan HAMMA lug'at (1-darsdan shu darsgacha,
@@ -265,6 +266,13 @@ class _ImtihonEkraniState extends State<ImtihonEkrani> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
             children: [
+              ToliqImtihonKarta(
+                id: widget.lesson.completionId,
+                nom: _nom,
+                havza: _havza,
+                yangilandi: () => setState(() {}),
+              ),
+              const SizedBox(height: 16),
               // Umumiy holat: havza qanchalik yopilgan.
               Container(
                 padding: const EdgeInsets.all(18),

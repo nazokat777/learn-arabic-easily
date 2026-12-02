@@ -50,6 +50,10 @@ class MashqEkran extends StatefulWidget {
   /// jamlanadi, har javob qimmat, oxirida rekord bilan solishtiriladi.
   final int? tezkorSoniya;
 
+  /// Har javobdan keyin chaqiriladi (element, to'g'rimi). To'liq imtihon
+  /// shu orqali qaysi so'z haqiqatan so'ralganini yozib boradi.
+  final void Function(MashqElement e, bool togri)? onJavob;
+
   const MashqEkran({
     super.key,
     required this.sarlavha,
@@ -58,6 +62,7 @@ class MashqEkran extends StatefulWidget {
     this.darsId,
     this.testgaOt,
     this.tezkorSoniya,
+    this.onJavob,
   });
 
   bool get tezkor => tezkorSoniya != null;
@@ -345,6 +350,7 @@ class _MashqEkranState extends State<MashqEkran> {
       if (!mounted) return;
     }
 
+    widget.onJavob?.call(_savol!.element, togri && !_shuSavolgaXato);
     final oldingiBosqich = _s.bosqich;
     _s.javobBer(togri, birinchiUrinish: !_shuSavolgaXato);
     if (_s.bosqich == Bosqich.tugadi) {
@@ -387,6 +393,7 @@ class _MashqEkranState extends State<MashqEkran> {
     }
     await Future.delayed(const Duration(milliseconds: 1900));
     if (!mounted) return;
+    widget.onJavob?.call(s.element, false);
     final oldingiBosqich = _s.bosqich;
     _s.javobBer(false, birinchiUrinish: false);
     if (_s.bosqich == Bosqich.tugadi) {

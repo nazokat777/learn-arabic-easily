@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show Icons;
 import 'package:flutter_tts/flutter_tts.dart';
 
+import 'kamchilik.dart';
 import 'vocab_audio.dart';
 import 'xabar.dart';
 
@@ -84,6 +85,11 @@ class Tts {
       );
     }
 
+    // Tayyor ovoz topilmadi — kamchilik sifatida qayd etiladi (arabcha bo'lsa).
+    if (!VocabAudio.instance.has(clean) &&
+        RegExp(r'[ء-ي]').hasMatch(clean)) {
+      unawaited(Kamchilik.instance.ovozYoq(clean));
+    }
     if (!_ready) await _ensure(); // odatda init() tufayli bu yerga tushmaydi
     if (!_available) {
       xabarBer(

@@ -136,7 +136,11 @@ def needed() -> dict:
 
 def main() -> int:
     man, want = load_manifests(), needed()
-    missing = [(t, src) for t, src in want.items() if t not in man]
+    # Tts.speak «=» ni «، » ga almashtiradi — klip shu tozalangan matnga.
+    def toza(t):
+        return re.sub(r"\s*=\s*", "، ", t).strip()
+    missing = [(t, src) for t, src in want.items()
+               if t not in man and toza(t) not in man]
     print(f"ovoz kerak: {len(want)}   ovoz fayli bor: {len(man)}")
     print(f"yetishmayotgan: {len(missing)}")
     for t, src in missing[:40]:

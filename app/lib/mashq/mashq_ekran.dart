@@ -143,7 +143,9 @@ class _MashqEkranState extends State<MashqEkran> {
     }
     // Avval so'zlarning to'liq ro'yxati (tarjima, o'qilishi, ovoz), keyin
     // yodlash. Chaqmoq raundda vaqt bosimi bor — ro'yxatsiz.
-    _oldindan = !widget.tezkor && widget.darsniki.isNotEmpty;
+    // Imtihonda (onJavob berilgan) ro'yxat ko'rsatilmaydi — javob oldindan ochilmasin.
+    _oldindan =
+        !widget.tezkor && widget.onJavob == null && widget.darsniki.isNotEmpty;
     if (_oldindan) {
       _korinish = _Korinish.royxat;
     } else {
